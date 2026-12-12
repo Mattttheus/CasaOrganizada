@@ -11,6 +11,9 @@ Três backends, escolhidos automaticamente (`BACKEND = 'auto'` em `assets/js/con
 - **GitHub Pages / Vercel** — modo **vitrine**, com dados fictícios e nada é salvo.
 - **Supabase** (opcional, `BACKEND = 'supabase'`) — Postgres + Auth na nuvem.
 
+Também existe uma **versão em planilha** (Excel e Google Sheets), sem servidor: veja
+[Planilha](#planilha-excel-e-google-sheets).
+
 ## Arquitetura
 
 ```
@@ -183,3 +186,24 @@ host da auditoria: `CASA_HOST` (padrão 192.168.1.51).
 Dados pessoais e lançamentos ficam só no banco local: o repositório (e o
 GitHub Pages) leva apenas o código, a estrutura do banco e os dados fictícios
 da vitrine.
+
+## Planilha (Excel e Google Sheets)
+
+`planilha/` traz o Casa Organizada inteiro numa planilha, para usar sem servidor:
+
+- `CasaOrganizada.xlsx` — com a família fictícia da vitrine, para ver tudo funcionando.
+- `CasaOrganizada-em-branco.xlsx` — só a estrutura, pronta para os lançamentos reais.
+- `gerar_planilha.py` — gera os dois arquivos (`python planilha/gerar_planilha.py` e
+  `python planilha/gerar_planilha.py --em-branco`; precisa de `pip install openpyxl`).
+
+Abas: Início (instruções), Painel, Calendário, Receitas, Despesas, Cartões, Parcelamentos,
+Objetivos, Aportes, Metas, Limites (histórico dos limites das metas), Agenda, Família e
+Listas. São as mesmas tabelas de `database/mysql.sql` e as mesmas regras de
+`assets/js/dominio.js` (situação das metas por 80%/100%, semana de domingo a sábado,
+limite vigente no fim de cada período, "guardar por mês" até o prazo).
+
+Para abrir nos dois programas, a planilha só usa funções que existem no Excel 2016+ e no
+Google Sheets (`SUMIFS`, `COUNTIFS`, `SUMPRODUCT`, `INDEX`, `EOMONTH`…), sem macros,
+tabelas dinâmicas, `XLOOKUP`/`FILTER`/`LET`/`MAXIFS` nem formatação condicional que aponte
+para outra aba. No Google Drive, abra o `.xlsx` e use **Arquivo > Salvar como Planilhas Google**.
+Ao mudar a estrutura, altere o gerador (não o `.xlsx`) e gere de novo.
